@@ -13,6 +13,10 @@ The second reader raised their short-paper score specifically because all eight 
 
 Both saw little difference in the unenhanced silhouettes and declined to infer human visibility. Their short-paper judgments assume a focused account of retrospective burn editing. The evaluations predate any revision of the full manuscript.
 
-## Next discriminating comparison
+## Correction after T172
+
+The measured 3,280-byte list stores triples. Each entry has a four-byte site, two-byte step and two-byte initial fuel. With initial fuel available separately, tightly packed index and step pairs alone would use 2,460 bytes. The earlier review shorthand above overstated the size of the pairs. The same-input forward comparison is now complete in [T172](../t172-matched-recovery/).
+
+## Next discriminating comparison at the time of review
 
 [T170](../t170-endpoint-query-cost/) has a fixed same-input query protocol and no results yet. Keep the present visual and delivery evidence intact. Separate the advantage of using an existing checkpoint from the cost of inferring the past. The strongest forward method can use the same endpoints. A timestamp-based approach requires extra data gathered in advance. If both compete well, restrict any novelty claim to the conditions under which the past is recoverable and test transfer beyond the dry curtain before making broad performance claims.

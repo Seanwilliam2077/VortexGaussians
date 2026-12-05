@@ -1,0 +1,17 @@
+\paragraph{A larger revision.}
+The uniform bound admits durations down to about 3.06 seconds. The site-specific bound lowers this to about 1.58 seconds. These duration limits are sufficient, and crossing one does not imply that the gas must diverge.
+
+To test an edit admitted only by the tighter bound, we chose 1.6 seconds, the smallest whole tenth admitted per site. We selected the value before viewing any resulting image. At frame 36 the uniform lower bound falls to $-0.297$, so it cannot certify reuse. The smallest site bound is 0.15741, still above 0.15. Using forward binary search, we froze the predicted full endpoint before launching the new native reference. That run used the predicted 112 step lengths and exactly matched the predicted frame-36 inventory. The minimum remaining fuel among sites that had begun to burn was 0.23071. The corrected continuation matched all 133 complete physical states through frame 168. Among the 27 final composites, one displayed pixel differed from the reference by one code.
+
+For this larger edit the future-only switch already differs in gas velocity and pressure at frame 40. This is also the first frame at which a lit site has fuel below the threshold in the corrected run. First observed fuel exhaustion occurs at frame 45 with correction and frame 67 with a future-only switch. Their final shots differ by at least four codes at 126,615 pixel observations (8.14\%) and at least sixteen codes at 19,634 (1.26\%). The differences cluster around the flame and smoke at the edges of the curtain. These two durations test different parts of the same shot's range. We measure delivery times only for the 7.5-second change.
+
+\begin{figure}
+\centering
+\includegraphics[width=\columnwidth]{figures/exhaustion.png}
+\caption{For a 1.6-second duration, the future-only switch (forward edit) initially has fewer exhausted sites. Later it has more. All three runs use the same 19,326 eligible sites.}
+\Description{The count difference changes sign and finishes below zero.}
+\label{fig:exhaustion}
+\end{figure}
+
+\paragraph{Could a change in playback time suffice?}
+The first exhaustion is delayed by 22 frames, yet by frame 168 the switch has exhausted 219 more sites than the corrected run (Fig.~\ref{fig:exhaustion}). We therefore tried picking any saved switch frame for each of the 133 corrected frames. This exploratory check allows skips, repetitions and reversals, with separate best picks for each metric. Selecting by exhausted count reduces the summed count discrepancy to 14.7\% of the same-time error. Selecting by the set of exhausted sites leaves 73.6\% of the summed symmetric difference. Only two of 124 nonempty target sets occur anywhere in the switch sequence. Within the 27 rendered frames, picking any of the other times never reduces the full-image sum of absolute sRGB differences. Interpolated frames and perceptual judgments remain outside this test.

@@ -1,0 +1,9 @@
+\begin{figure}
+\centering
+\includegraphics[width=\columnwidth]{figures/cost.png}
+\caption{Time from a 7.5-second request to a saved clip. Each row compares backward lookup with the named alternative in a separate set of four pairs. Positive values favor backward lookup.}
+\Description{All differences against replay are positive. Differences against forward search span zero.}
+\label{fig:cost}
+\end{figure}
+
+We then delivered the same shot using backward lookup and binary search, which had the lower pooled first-request median of the two forward routes. Both revise frame 36 retroactively. Both loaded the same files and recovered the history anew. In four more pairs, search minus backward time ranged from $-0.93$ to $+0.02$ seconds for delivery (Fig.~\ref{fig:cost}). The recovery stage includes reading the small auxiliary inputs, inferring the events and rebuilding the atlas. Forward search was faster in this stage in all four pairs by a median 0.228 ms. Both produced the reference video bytes every time. The much larger fluctuation in the common continuation prevents attributing a delivery advantage to the lookup strategy. Backward tables do use fewer bytes. Beyond 19,360 bytes for the shared source maps, the route-specific tables occupy 19,418 bytes backward and 437,762 bytes forward, excluding scratch space.

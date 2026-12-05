@@ -1,0 +1,120 @@
+% Local anonymous reading copy. Recheck the live call before using a submission ID.
+\ifdefined\RealSubmissionID\else\PassOptionsToClass{nonacm}{acmart}\fi
+\documentclass[acmtog,anonymous,review]{acmart}
+\ifdefined\RealSubmissionID\acmSubmissionID{\RealSubmissionID}\fi
+\citestyle{acmauthoryear}
+\setcopyright{none}
+\settopmatter{printacmref=false,printfolios=true}
+\acmDOI{}
+\title{Retroactive Burn Edits from Saved Fuel Values}
+\author{Anonymous}
+\begin{document}
+\emergencystretch=2em
+\begin{teaserfigure}
+\centering
+\includegraphics[width=\textwidth]{figures/edits.png}
+\caption{Two edits to a 10-second burn, each requested after frame 36. At the authored end of the shot (frame 168), compare switching the rate only for future steps (A), correcting past fuel use (B) and replaying the shot from the start (C). Both target durations share the same source checkpoint. Each panel shows the central $144\times180$ pixels. The last column measures the largest absolute change in any 8-bit sRGB channel, on the same scale clipped at 32.}
+\Description{Two rows compare the final flames for different durations. The last column locates differences between switching and correcting.}
+\label{fig:shot}
+\end{teaserfigure}
+
+\begin{abstract}
+When can a late change to a burning surface take effect as if it had been made before simulation? A flame can receive the same heat and smoke over a range of remaining fuel values. During this interval, different consumption rates change the surface while the gas follows a common trajectory. We show when the initial and saved fuel values and the adaptive step lengths determine the first consumption step at each surface site. This suffices to revise the saved state without having recorded when each site began to burn. On a GPU curtain simulation we recover the first decrement at all 410 affected sites and continue to the same physical states as a full replay. A per-site fuel bound admits a 1.6-second duration that a global bound would reject. At this duration, switching the parameter only for future steps delays the first observed fuel exhaustion by 22 frames. For a milder 7.5-second edit, four paired trials save a median 6.80 seconds in delivering a 27-frame clip. Searching forward in the recorded schedule also recovers the state and is slightly faster on the CPU than backward lookup. The gain comes from the frames both methods can skip.
+\end{abstract}
+\keywords{fire simulation, animation editing, checkpointing}
+\maketitle
+
+\section{The late edit}
+
+Suppose a simulation reaches frame 36 with a surface burn duration of 10 seconds. A new request calls for 7.5 seconds, including on patches already burning. Merely replacing the parameter leaves too much fuel on those patches. Restarting the simulation recomputes the gas even if the discrepancy has yet to affect it. Our goal is to deliver the ending of the revised shot from the existing checkpoint with the same simulation state as a restart.
+
+Browsing simulated alternatives \cite{twigg2007,goel2022} and locally re-simulating fluids \cite{bojsen2016} address related editing costs. Reverse computation can undo state transitions to support rollback \cite{carothers1999}. Here a small part of the past must be inferred to change a parameter retroactively. No gas update is undone. We characterize when the gas can be kept and show why the stored fuel itself can reveal the missing history, even with rounded storage.
+
+\section{When the saved gas can be kept}
+
+Consider the dry, fixed curtain in Blackbody \cite{blackbody2026}. At a lit site the contribution of the surface to the gas saturates above a fuel threshold $\theta=\operatorname{float32}(0.15)$. The consumption rate $r$, the stored reciprocal of burn duration, affects only the amount subtracted from remaining fuel. We hold ignition delay, geometry, external forcing and the initial state fixed. The scene has no quenching, spotting or moving cloth. Burning is uninterrupted over the interval considered here.
+
+Let $d_k$ be the stored time step for update $k$ and $r'$ the new rate. For initial fuel in $[0.75,1.25]$ we check a conservative lower bound before accepting an edit,
+\[
+ L_0=0.75,\qquad
+ L_{k+1}=\operatorname{down}
+ (L_k-\max(r,r')\, d_k-2^{-10}-2^{-20}).
+\]
+The allowances cover one binary16 spacing and binary32 arithmetic on this range for steps up to $\operatorname{float32}(1/24)$ s and rates up to one per second. The product is below 0.042 and the subtraction is in $[0,1.25]$ on the admitted path. We round the bound down in host precision. It charges every site on every update, even before ignition. We require $L_k>\theta$ through the saved boundary.
+
+To see why this suffices, assume the gas and burning set are equal at the input to a step. An unlit site encounters the same gas and neighbors, so its ignition progress is the same. A lit site stays above the threshold and gives the same source term in both runs. The gas, feedback and adaptive clock therefore advance together. This induction starts with the common initial conditions. Differences in fuel can survive throughout the prefix. They must be corrected before continuation because the two amounts can leave the saturated interval at different times.
+
+\section{Recovering a consumption history}
+
+Write $x$ for one site's initial fuel word and $y$ for its saved word after $K$ updates. Let $D_k^r$ denote the solver's stored decrement, including arithmetic, clamping and conversion to binary16. A site stays at $x$ until its first decrement $s$. With uninterrupted burning it then undergoes a suffix of the recorded updates,
+\[
+ y=P_s^r(x),\qquad P_K^r(x)=x,\qquad
+ P_s^r(x)=P_{s+1}^r(D_s^r(x)).
+\]
+Here $s=K$ means no debit yet. A newly lit site can have this value. Ignition and the first decrement need not occur on the same update.
+
+\begin{figure}
+\includegraphics[width=\columnwidth]{figures/fuel.png}
+\caption{One of the earliest affected sites. The initial and remaining fuel of the 10-second run identify step 17 as the first decrement. Starting there with the new rate gives the revised endpoint. Both curves agree with independent native fuel traces.}
+\Description{Fuel remains constant through boundary 17, then decreases faster for the shorter duration.}
+\label{fig:fuel}
+\end{figure}
+
+\paragraph{Uniqueness.}
+Suppose each source decrement strictly reduces the fuel word and is strictly increasing as a function of its input on the reachable domain. Starting at step $s$ leaves strictly less fuel at $s+1$ than waiting does. Every subsequent update preserves that order. Hence $P_s^r(x)<P_{s+1}^r(x)$. At most one start index explains the endpoint. The test includes the empty suffix. We reject endpoints with no exact match.
+
+\paragraph{Two algorithms.}
+Group sites by their ordered pair $(x,y)$. For backward lookup, tabulate inverse one-step maps with invalid entries for skipped words. Starting at $y$, undo the updates in reverse order until reaching $x$. Reject a missing predecessor, overshoot or exhaustion without a match. Alternatively, compose the forward maps once for every possible suffix and allowed input word. Search the column for $x$ by enumeration or lower-bound binary search. Reuse the recovered indices across requests when the eligible source stays fixed.
+
+For each changed site store its index and $s$, then replay the suffix from $x$ at rate $r'$ including rounding at every step (Fig.~\ref{fig:fuel}). Copy the other material channels and keep the solver state, ember state, contact clocks, temperatures and previous radiant sources. Install the revised rate before resuming. Only the shared prefix needs to pass the bound. The later gas may diverge freely from the source run.
+
+\paragraph{A wider range of edits.}
+The global bound can fail even when no site runs short of fuel. First qualify the source alone, then recover its first-decrement indices. Initialize each site's bound at its original fuel $x_i$. Starting at the inferred $s_i$, apply the same downward-rounded update to that bound. No charge is needed before $s_i$. Verify that every final bound exceeds $\theta$. It also did so at every earlier step, since the bound only decreases.
+
+The use of source indices to test a different rate deserves care. Up to a hypothetical first difference in burning-set membership, each eligible site has identical ignition inputs and unspent fuel before its first decrement. Already burning sites still emit equally by the bound. Hence there can be no such first difference in the prefix. The duration range certified in this way concerns gas reuse. Reconstructing an individual state still requires unambiguous target arithmetic.
+
+This also gives a way to offer a range before the edit is chosen. Write $m=2^{-10}+2^{-20}$. Ignoring the outward rounding of the host bound, a sufficient upper limit on both uploaded rates is
+\[
+ R=\min_{i:s_i<K}
+ \frac{x_i-\theta-(K-s_i)m}{\sum_{k=s_i}^{K-1}d_k}.
+\]
+For an empty minimum take $R=+\infty$. Use rates strictly below $R$ and within the qualified numerical range. In practice we search ordered binary32 words and verify the last admitted and first rejected rates with the original downward-rounded recurrence. The expanded expression gives an independent cross-check.
+
+\section{Checks on a native solver}
+
+We tested one released curtain on an RTX 5070 Laptop GPU with D3D12. The frame-36 prefix covers 112 adaptive steps at 24 frames per second. Its lower fuel bound is 0.340518 even for a 5-second duration. At the first substep of frame 36 we suppressed the surface source for a diagnostic dispatch. It changed 404 coarse and 10,908 fine cells within the observed regions. Thus the shared gas includes a nonzero contribution from material whose fuel has already diverged.
+
+\paragraph{What must be saved?}
+A native fire checkpoint carries solver and ember state, including terminal surface fuel. For our complete restart we explicitly save body temperatures and contact clocks, the ordered active radiant sources and their bookkeeping. Two additional inputs are the initial surface atlas and 112 ordered binary32 step lengths. We capture them during the source run. The compressed restart and uncompressed auxiliary files occupy 36,700,865 and 521,080 bytes respectively. An arbitrary existing project cache may lack these inputs. The schedule costs 448 bytes here. No per-site timing is recorded in the source used for delivery.
+
+\paragraph{Numerical admission.}
+A nearest-even CPU model disagreed with 11,382 of 17,645 one-step decrements on the 10-second source. Choosing the lower binary16 neighbor matched all of them. With this device-calibrated conversion, we enumerated 1,936 binary16 inputs in $[0.34,1.25]$ for each of five distinct step lengths. All five source maps passed both strictness tests. Separate and bounded fused multiply-subtract evaluations led to the same stored words. We reject ambiguous target conversions.
+
+\paragraph{Physical outcomes.}
+Of 416 lit sites at frame 36, 410 had consumed fuel. Endpoint recovery found the exact 410 first-decrement indices. Before independently simulating the 7.5-second edit we predicted its 113 material boundaries using recorded events and the common source channels at each boundary. All matched. We subsequently recovered the same event list using only endpoints and step lengths. The corrected continuation matched the independent replay at all 133 pressure observations from frame 36 to 168 and all 14 complete state checks. A rate switch at frame 37 first differed in pressure at frame 142.
+
+\paragraph{Appearance at 7.5 seconds.}
+We separately rendered frames 142--168 of all three runs with the released camera, one sample and no motion blur at $320\times180$. Corrected and replayed physical states matched throughout these 27 frames. Linear buffers varied slightly even on repeated draws. After sRGB conversion only one pixel differed by one code between correction and replay. Against a future-only switch, 4,517 of 1,555,200 pixel observations changed by at least four codes and 72 by at least sixteen. The broad silhouettes remain close (Fig.~\ref{fig:shot}). We have no human discrimination or preference data.
+
+\input{window.tex}
+
+\section{Cost and alternatives}
+
+\paragraph{From request to video.}
+Each request started with warm simulation and rendering engines. The source had reached frame 36. Each run produced a new 27-frame H.264 file, including step and checkpoint loading where needed, recovery, simulation to frame 168, transfers, rendering, readback, encoding and disk flush. Four order-balanced pairs saved 6.39--7.05 s over restarting, with a paired median of 6.80 s (8.99\%). All eight files were byte-identical. Charging the measured 1.92 s for recording and storing the checkpoint reduces the estimated median saving to 4.88 s. Creating the original simulation solely for this edit would erase the gain.
+
+\paragraph{Equal information.}
+For a CPU request with the same checkpoint already in memory, all three methods produce a new atlas and scene metadata with references to unchanged fields. In six serial processes, each using all six method orders, the pooled median first-request costs were 4.36 ms backward, 4.18 ms by enumeration and 4.17 ms by binary search. Both forward methods beat backward lookup in all six process medians. All 216 first and subsequent requests passed the native state checks.
+
+\input{matched.tex}
+
+\section{When to use a saved state}
+
+If a second duration is known in advance, one extra fuel channel can carry its decrements alongside the source. For an unknown later duration, storing each first decrement during the original run is another straightforward option.
+A sparse first-debit log used 3,280 bytes for the 410 records of site, first step and initial fuel. With initial fuel stored elsewhere, the site and step alone would require 2,460 bytes packed. The log avoids inference entirely. We have not benchmarked the cost of acquiring it online. When those records are absent, the approach still requires initial fuel and the ordered step lengths.
+
+Cooling, reignition or a change in geometry can invalidate the suffix model. Depletion, rounding collisions or changes to feedback can invalidate uniqueness or gas reuse. In such cases the implementation declines the edit and a full replay remains available. For example, Houdini's Pyro Source Spread exposes the amount burned in the current frame as a common source for a pyro solve \cite{sidefxspread}. A setup that directly injects this amount can feed a rate change into the gas from the first decrement. Our evidence covers one solver configuration and camera. The result is useful when such a checkpoint already exists and the first consumption times were never saved. The attached code independently enumerates possible starts and verifies the three revised frame-36 atlases without running the GPU solver.
+
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{references}
+\end{document}
