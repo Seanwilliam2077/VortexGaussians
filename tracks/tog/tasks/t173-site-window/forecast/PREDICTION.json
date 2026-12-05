@@ -1,0 +1,165 @@
+{
+  "status": "sealed",
+  "duration": 1.6,
+  "rate": 0.625,
+  "rate_word": "3f200000",
+  "scene": "0f373fde7d2ec58825f50ddcb06dbf4db1f287048882198f44cd3fa45c1d457c",
+  "window": {
+    "last_admitted": {
+      "word": "3f21ba6c",
+      "uploaded_rate": 0.6317508220672607,
+      "duration_s": 1.5829025702376258,
+      "lower": 0.15000006423223036,
+      "limiting_site": 46770,
+      "first_debit": 17,
+      "initial_fuel": 0.93603515625
+    },
+    "first_rejected": {
+      "word": "3f21ba6d",
+      "uploaded_rate": 0.6317508816719055,
+      "duration_s": 1.5829024208934013,
+      "lower": 0.1499999988326893,
+      "limiting_site": 46770,
+      "first_debit": 17,
+      "initial_fuel": 0.93603515625
+    }
+  },
+  "per_site_minimum": 0.1574072163784796,
+  "uniform_lower": -0.29698183247820015,
+  "threshold": 0.15000000596046448,
+  "limiting_site": 46770,
+  "events": "280c0289f6fbb453f8abcb15e9f39dc11a18ff4a24d66dc078b68ca332106294",
+  "schedule": "5135c4607114af854977b0ace1112e34c1401be93da99133ce138a4cb9a350c4",
+  "ambiguous_group_debits": 0,
+  "min_active_fuel": 0.230712890625,
+  "bound_violations": 0,
+  "physical": {
+    "state": {
+      "dims": [
+        152,
+        176,
+        80
+      ],
+      "h": 0.019318181818181818,
+      "origin": [
+        -1.4681818181818183,
+        0.0,
+        -0.7727272727272727
+      ],
+      "time": 1.4999999999999987,
+      "steps": 112,
+      "max_speed": 2.7162060737609863,
+      "upres": 3,
+      "vel": {
+        "shape": [
+          81,
+          177,
+          153,
+          4
+        ],
+        "dtype": "<f4",
+        "sha256": "0aa194401faf095e00034f57e2006b6d1b8681866e31ee033285a44edd99bc29"
+      },
+      "scal": {
+        "shape": [
+          80,
+          176,
+          152,
+          4
+        ],
+        "dtype": "<f2",
+        "sha256": "e4c842875db4cf8f730563676b73923217747224baadfeeadfdabd13e75a8c70"
+      },
+      "p": {
+        "shape": [
+          80,
+          176,
+          152,
+          1
+        ],
+        "dtype": "<f4",
+        "sha256": "288634f49e88fd13aa8144ee9337eed23aa9d8e7636cc884b7b520c1fece39e0"
+      },
+      "burn": {
+        "shape": [
+          80,
+          176,
+          152,
+          4
+        ],
+        "dtype": "<f2",
+        "sha256": "af4305dcf8d9e43c84daf441795c34f0ecf3c9c75e657a7664b42233c2028599"
+      },
+      "burn_obj": {
+        "shape": [
+          7,
+          129,
+          72,
+          4
+        ],
+        "dtype": "<f2",
+        "sha256": "bb32f048678318b0a915423900399bd353a4760b8e14a55f3ac0197ce5501c06"
+      },
+      "scal_fine": {
+        "shape": [
+          240,
+          528,
+          456,
+          4
+        ],
+        "dtype": "<f2",
+        "sha256": "24199d02375b400217cbf205ab5a1fa664b301218b5657d237d74bbf9a1b3cb5"
+      }
+    },
+    "ember_state": {
+      "count": 0
+    },
+    "thermal": {
+      "temperatures": {
+        "shape": [
+          2,
+          3
+        ],
+        "dtype": "<f8",
+        "sha256": "8f9ab1ebf6684b4bd8f45afc169cb2cb6489f51872c2f4a4f86b1795a6c3037d"
+      },
+      "contacts": [
+        [],
+        []
+      ],
+      "radiant_counts": {
+        "shape": [
+          4
+        ],
+        "dtype": "<u4",
+        "sha256": "5b92741c4b224bf9572149777739485071c4eddc50f149767e019b9fdfda4754"
+      },
+      "live_radiant": {
+        "shape": [
+          2304
+        ],
+        "dtype": "|u1",
+        "sha256": "6e9ddbec537934eb8ff89ca3f78019ef0120e83ac151912dfdf2377a44171d0e"
+      },
+      "grid": [
+        [
+          -1.4681818181818183,
+          0.0,
+          -0.7727272727272727
+        ],
+        0.17386363636363636,
+        [
+          17,
+          20,
+          9
+        ],
+        9,
+        0.019318181818181818
+      ],
+      "cleared": true,
+      "built": true
+    }
+  },
+  "physical_sha256": "62c834dcb6f35830b55efe415185b8f4485f85ef0c49c97269a0f02d27f9400d",
+  "atlas_sha256": "bb32f048678318b0a915423900399bd353a4760b8e14a55f3ac0197ce5501c06"
+}
