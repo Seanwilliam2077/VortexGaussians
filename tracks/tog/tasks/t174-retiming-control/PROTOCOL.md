@@ -1,0 +1,9 @@
+# T174 · Can selecting another recorded time recover the retrospective edit?
+
+Exploratory reanalysis of [T173](../t173-site-window/). The two terminal exhaustion counts and original camera differences are exposed. Use only the saved rebuilt (target) and forward-switch paths. No GPU, new image or model fitting. Up to 90 s for CPU data analysis. Stop on a source mismatch, an eligibility change or an incomplete measurement, without changing the comparison.
+
+Hold the texel IDs fixed and verify the same eligibility mask (material channel z > 0.5) throughout. A site is exhausted where eligible and fuel x ≤ 0. Form the 133 × 133 matrix of symmetric-difference counts for every pair of frames in 36–168. Report same-index and minimum disagreement for each target, count-only gaps (absolute differences in exhausted counts), and exact matches, separately including all frames and only nonempty targets. Report target/forward counts and disagreement at the terminal pick.
+
+For the 27 × 27 matrix of frames 142–168, use full T173 displayed RGB from the original native arrays. Sum absolute differences across all 320 × 180 × 3 channel samples, without weighting, cropping or video compression. Report the diagonal and the minimum per target frame, exact matches, sums and mean absolute 8-bit code difference per channel. Small code errors also occur on identical physical states in T173.
+
+Find a separate minimum per frame and per metric. Give ties to the earliest forward frame and report their number. Permit skips, repeats and reversal. This sets a lower bound on summed error for discrete selections within each recorded range. It does not test unrecorded times, interpolation, re-simulation, camera changes or human perception. Preserve every matrix entry and verify from the source material and pixel arrays.
