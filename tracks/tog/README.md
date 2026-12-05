@@ -1,5 +1,11 @@
 # TOG 研究轨道：从创作需求到可审查任务
 
+## T171 · Original motion, late revision and delivery
+
+[Three-way video and complete results](tasks/t171-shot-comparison/) · [Lossless loop](tasks/t171-shot-comparison/evidence/loop.png) · [Independent reviews](tasks/t171-shot-comparison/REVIEW.md)
+
+After a late burn-duration change, rebuilding and replaying match physically through the requested 27-frame clip. Floating point images fluctuate slightly. All eight timed H.264 deliveries were identical. Four warm pairs saved a median 6.80 seconds (8.99%) over restarting, or an estimated 4.88 seconds with extra storage charged. The simple forward switch differs subtly in the original view. The TC votes are 5 and 5 out of 6. TOG remains split at 3 and 4. The unresolved technical comparator is ordinary endpoint recovery or logging the first fuel debit in advance. Art remains paused.
+
 ## Independent surface-fire result · 27 November 2026
 
 The first positive cross-solver test now has a real native fork. Changing a curtain's catch time altered its material before its emissions reached the gas. Ten post-divergence updates could be certified, and both retained native states resumed exactly in a fresh process. A strong one-atlas ordinary alternative also worked on this particular ratio. Readers now give conference 4/6 and 5/6, and journal 3/6 from both. [Experiment](tasks/t151-surface-preignition/) · [Full-state fork](tasks/t154-native-surface-fork/) · [Ordinary method](tasks/t157-ordinary-half-cell-guard/) · [Review and manuscript](submission/sig2027/)
