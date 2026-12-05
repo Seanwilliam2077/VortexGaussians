@@ -1,0 +1,183 @@
+{
+  "common_fuel_lower_bound": 0.3405181773006802,
+  "schedule_sha256": "5135c4607114af854977b0ace1112e34c1401be93da99133ce138a4cb9a350c4",
+  "table_checks": [
+    {
+      "dt_f32": 0.008333333767950535,
+      "dt_word": 1007192201,
+      "steps": 5,
+      "input_words": 1936,
+      "first_input_word": 13681,
+      "last_input_word": 15616,
+      "checks": {
+        "not_strictly_increasing": {
+          "count": 0,
+          "first": null
+        },
+        "not_decreased": {
+          "count": 0,
+          "first": null
+        },
+        "contraction_ambiguous": {
+          "count": 0,
+          "first": null
+        }
+      },
+      "first_output_word": 13677,
+      "last_output_word": 15615,
+      "inverse_bytes": 3878,
+      "missing_interior_words": 3,
+      "inverse_sha256": "7b7405113f692eebe81e84f786cf5233941d3674d5a869163495700ddc45598e"
+    },
+    {
+      "dt_f32": 0.010416666977107525,
+      "dt_word": 1009429163,
+      "steps": 56,
+      "input_words": 1936,
+      "first_input_word": 13681,
+      "last_input_word": 15616,
+      "checks": {
+        "not_strictly_increasing": {
+          "count": 0,
+          "first": null
+        },
+        "not_decreased": {
+          "count": 0,
+          "first": null
+        },
+        "contraction_ambiguous": {
+          "count": 0,
+          "first": null
+        }
+      },
+      "first_output_word": 13676,
+      "last_output_word": 15614,
+      "inverse_bytes": 3878,
+      "missing_interior_words": 3,
+      "inverse_sha256": "7b7405113f692eebe81e84f786cf5233941d3674d5a869163495700ddc45598e"
+    },
+    {
+      "dt_f32": 0.013888888992369175,
+      "dt_word": 1013157433,
+      "steps": 39,
+      "input_words": 1936,
+      "first_input_word": 13681,
+      "last_input_word": 15616,
+      "checks": {
+        "not_strictly_increasing": {
+          "count": 0,
+          "first": null
+        },
+        "not_decreased": {
+          "count": 0,
+          "first": null
+        },
+        "contraction_ambiguous": {
+          "count": 0,
+          "first": null
+        }
+      },
+      "first_output_word": 13675,
+      "last_output_word": 15614,
+      "inverse_bytes": 3880,
+      "missing_interior_words": 4,
+      "inverse_sha256": "3ce63abbf1473dff98b24b8f691d0f8f1671472a492c95769a0aa4496ea01758"
+    },
+    {
+      "dt_f32": 0.02083333395421505,
+      "dt_word": 1017817771,
+      "steps": 8,
+      "input_words": 1936,
+      "first_input_word": 13681,
+      "last_input_word": 15616,
+      "checks": {
+        "not_strictly_increasing": {
+          "count": 0,
+          "first": null
+        },
+        "not_decreased": {
+          "count": 0,
+          "first": null
+        },
+        "contraction_ambiguous": {
+          "count": 0,
+          "first": null
+        }
+      },
+      "first_output_word": 13672,
+      "last_output_word": 15613,
+      "inverse_bytes": 3884,
+      "missing_interior_words": 6,
+      "inverse_sha256": "acc7a0c2b1ff601d3ec634bda90a1fd6ea76763642522a2e440bf04ccd6e074d"
+    },
+    {
+      "dt_f32": 0.0416666679084301,
+      "dt_word": 1026206379,
+      "steps": 4,
+      "input_words": 1936,
+      "first_input_word": 13681,
+      "last_input_word": 15616,
+      "checks": {
+        "not_strictly_increasing": {
+          "count": 0,
+          "first": null
+        },
+        "not_decreased": {
+          "count": 0,
+          "first": null
+        },
+        "contraction_ambiguous": {
+          "count": 0,
+          "first": null
+        }
+      },
+      "first_output_word": 13663,
+      "last_output_word": 15611,
+      "inverse_bytes": 3898,
+      "missing_interior_words": 13,
+      "inverse_sha256": "f933eaae9c10602a21398c25b18d90c014ff6d3e3d396839907d361ed786345d"
+    }
+  ],
+  "status": "prediction",
+  "work": {
+    "texels": 65016,
+    "eligible": 19326,
+    "endpoint_lit": 416,
+    "changed": 410,
+    "groups": 402,
+    "table_model_transitions": 9680,
+    "grouped_inverse_lookups": 17253,
+    "ungrouped_inverse_lookups": 17645,
+    "grouped_forward_debits_per_target": 17253,
+    "ungrouped_forward_debits_per_target": 17645
+  },
+  "storage": {
+    "primary_atlas_bytes": 520128,
+    "static_dense_fuel_bytes": 130032,
+    "static_eligible_fuel_bytes": 38652,
+    "clock_bytes": 448,
+    "inverse_table_bytes": 19418,
+    "temporary_events_bytes": 3280
+  },
+  "predictions": {
+    "5.0": {
+      "atlas_sha256": "316a85af4ce337272d2bc0ad2fbbbd7d50140c9dab4a1c9e86324611ea3ccfdb",
+      "fuel_sha256": "246e582383418868724e316bd1a511d30f7292156cb9600e413ff5fdeade3b3d",
+      "ambiguous_group_debits": 0
+    },
+    "7.5": {
+      "atlas_sha256": "aba2d4488e192ff3a7b2324e22c407c8155877af6dd807c94f20d4c1e950ea8b",
+      "fuel_sha256": "a7e7e54fffef65014fa6710290d1d4fcf8be0f93a3fc8bbb79b7b0cd22cf09de",
+      "ambiguous_group_debits": 0
+    }
+  },
+  "first_debit_sha256": "280c0289f6fbb453f8abcb15e9f39dc11a18ff4a24d66dc078b68ca332106294",
+  "source_export": {
+    "compressed_atlas_bytes": 197428,
+    "expanded_bytes": 58774464,
+    "ledger_bytes": 124738,
+    "absolute_states_exported": 2,
+    "initial_sha256": "f1b1f3161c28f54454028986a722b8f31a56b2e8943f889cab85fbb9f080d393",
+    "endpoint_sha256": "3e4ad02b548f5e69765cbf8219d48503fa019c381823fb22bb8a85fbedf7edca"
+  }
+}
