@@ -1,0 +1,5 @@
+# Cross-process check before comparison
+
+The server restart needed for a Windows read race gave two draws of the same independent frame-168 packet. Scene and physical state hashes agree. Raw half RGBA hashes differ. The first warmup's complete uncompressed display PNG and the second warmup's raw buffer have identical 8-bit sRGB. The first raw buffer was overwritten on restart, so the exact floating point discrepancy cannot be measured across launches. Keep physical, RGBA, display and encoded hashes separate. A raw mismatch fails that equality check. Report display and MP4 agreement separately. Do not select a draw for best agreement.
+
+If the warm timed worker aborts on floating-point or movie hash disagreement, preserve its partial timing and repeat the complete fixed-order series with the same clock and a non-aborting output comparison. Record raw and display mismatches, including compressed residuals for each non-identical sample. Only bitwise matching videos qualify for an identical H.264 delivery claim. No retries to recover a favorable time. This contingency is recorded before the first complete camera comparison or timing measurement.
