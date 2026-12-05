@@ -1,0 +1,94 @@
+{
+  "inputs": {
+    "rebuilt": {
+      "eligible_indices": "915dc93914496beec85c9503bb29840a23e616a631abaccb54db6beb33d3e0db",
+      "masks": "99523f3d0f817c05410ac33d38d3bb5a4084aaaf814dac8c682974ac357492b3",
+      "linear_rgba": "737a5416f4ee77b041d17b14ba042795752e546429d87bda257f013ac875528a",
+      "display_rgb": "59e3b406c5ca44662f1e7fd02eec9929fb81f6b5d6c91d96c13b42f081dec4cf"
+    },
+    "forward": {
+      "eligible_indices": "915dc93914496beec85c9503bb29840a23e616a631abaccb54db6beb33d3e0db",
+      "masks": "c66de5ce2ddd5b5190b64a4eb2af795e008a22b05d2f1582707901c52e5a338a",
+      "linear_rgba": "147cb823bb55cb25fd270c778378408960c1da16efd24e85b181d627b817d0d6",
+      "display_rgb": "803c14e2caa1f829e7c4b5087d1cb3302b8bdd5fd081237756ad0c5f091e869a"
+    }
+  },
+  "sites": 19326,
+  "target_final": 7192,
+  "forward_final": 7411,
+  "mask_xor": {
+    "all": {
+      "frames": 133,
+      "same_sum": 16295,
+      "best_sum": 11991,
+      "same_exact": 11,
+      "best_exact": 11,
+      "improved_frames": 83,
+      "fraction_remaining": 0.7358698987419454
+    },
+    "terminal": {
+      "pick": 166,
+      "ties": 1,
+      "same": 237,
+      "best": 204,
+      "forward_count": 7248,
+      "site_disagreements": 204
+    },
+    "nonempty": {
+      "frames": 124,
+      "same_sum": 16295,
+      "best_sum": 11991,
+      "same_exact": 2,
+      "best_exact": 2,
+      "improved_frames": 83,
+      "fraction_remaining": 0.7358698987419454
+    }
+  },
+  "count_gap": {
+    "all": {
+      "frames": 133,
+      "same_sum": 14231,
+      "best_sum": 2092,
+      "same_exact": 11,
+      "best_exact": 13,
+      "improved_frames": 89,
+      "fraction_remaining": 0.14700302157262315
+    },
+    "terminal": {
+      "pick": 165,
+      "ties": 1,
+      "same": 219,
+      "best": 21,
+      "forward_count": 7171,
+      "site_disagreements": 219
+    },
+    "nonempty": {
+      "frames": 124,
+      "same_sum": 14231,
+      "best_sum": 2092,
+      "same_exact": 2,
+      "best_exact": 4,
+      "improved_frames": 89,
+      "fraction_remaining": 0.14700302157262315
+    }
+  },
+  "rgb_sad": {
+    "all": {
+      "frames": 27,
+      "same_sum": 3620106,
+      "best_sum": 3620106,
+      "same_exact": 0,
+      "best_exact": 0,
+      "improved_frames": 0,
+      "fraction_remaining": 1.0,
+      "same_mae": 0.7759143518518519,
+      "best_mae": 0.7759143518518519
+    },
+    "terminal": {
+      "pick": 168,
+      "ties": 1,
+      "same": 140733,
+      "best": 140733
+    }
+  }
+}
