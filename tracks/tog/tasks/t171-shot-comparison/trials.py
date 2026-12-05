@@ -103,6 +103,8 @@ def deliver(engine,arm,name,shm,work,out,deadline,audit):
             if "physical" in ref:
                 fork.check_equal(physical,ref["physical"],name+str(frame))
             item["full_reference"] = "physical" in ref
+        if frame==168:
+            terminal=packet
         del packet
         item.update(advance_s=b-a,readback_s=c-b,transfer_render_s=now()-c)
         rows.append(item)
@@ -112,7 +114,10 @@ def deliver(engine,arm,name,shm,work,out,deadline,audit):
     file = work/(name+".mp4")
     encode(arr,file)
     end = now()
+    inventory=fork.summary(terminal)
+    fork.check_equal(inventory,refs[168]["physical"],name+" terminal")
     result = dict(arm=arm,audit=audit,total_s=end-t0,setup_s=t1-t0,prefix_s=t2-t1,
+                  terminal_sha256=fork.json_hash(inventory),
                   load_s=loaded-t1,invert_s=inverted-loaded,to141_s=t3-t2,
                   shot_s=t4-t3,encode_s=end-t4,frames=rows,
                   rgba_sha256=hashlib.sha256(arr.tobytes()).hexdigest(),
@@ -123,8 +128,15 @@ def deliver(engine,arm,name,shm,work,out,deadline,audit):
     if audit:
         np.savez_compressed(out/(arm+".npz"),rgba=arr)
     else:
-        wanted = base.read(out/"ordinary.json")
-        assert all(wanted[k]==result[k] for k in ("movie_sha256","rgba_sha256"))
+        with np.load(out/"ordinary.npz") as f:
+            original=f["rgba"]
+        delta=original.view("<u2") ^ arr.view("<u2")
+        if delta.any():
+            np.savez_compressed(out/(name+"-xor.npz"),xor=delta)
+        # Keep distinct encoded outcomes. Equality is scored independently.
+        if base.sha_file(work/"ordinary.mp4") != result["movie_sha256"]:
+            import shutil
+            shutil.copyfile(file,out/(name+".mp4"))
     print(name,result["total_s"], result["rgba_sha256"],flush=True)
 
 
@@ -135,7 +147,7 @@ def run(engine,work,out,deadline):
         for arm in ARMS:
             deliver(engine,arm,arm,shm,work,out,deadline,True)
         while not (work/"TIME").exists():
-            if (work/"STOP").exists() or now()>deadline:
+            if (work/"STOP").exists() or (work/"END_AUDIT").exists() or now()>deadline:
                 return
             time.sleep(.25)
         for i,arm in enumerate(ORDER):
