@@ -64,7 +64,7 @@ def restore_catch(engine, arm, generation):
     return scene, reference, {"packet_sha256": packet_hash}
 
 
-def native(source, out, cache, *, arms=("default", "slow"), restore_state=restore_catch):
+def native(source, out, cache, *, arms=("default", "slow"), restore_state=restore_catch, frame=36):
     import wgpu
     from blackbody.engine.engine import Engine
     from blackbody.engine.gpu import GPU
@@ -73,7 +73,7 @@ def native(source, out, cache, *, arms=("default", "slow"), restore_state=restor
     generation = json.loads((FORK / "evidence/generate.json").read_bytes())
     cold = json.loads((FORK / "evidence/reopen.json").read_bytes())
     fork.require(generation["status"] == cold["status"] == "complete", "Unqualified fork outputs")
-    receipt = {"pin": fork.PIN, "frame": 36, "status": "starting", "arms": {}}
+    receipt = {"pin": fork.PIN, "frame": frame, "status": "starting", "arms": {}}
     def stage(name):
         receipt.update(phase=name, elapsed_s=time.perf_counter() - started)
         fork.save(out / "RESULT.json", receipt)
@@ -98,12 +98,13 @@ def native(source, out, cache, *, arms=("default", "slow"), restore_state=restor
                 for arm in arms:
                     stage(arm + "/restore")
                     scene, reference, provenance = restore_state(engine, arm, generation)
+                    fork.require(engine.sim_frame == frame, "Unexpected restored frame")
                     fork.check_equal(fork.summary(fork.state(engine)), reference, arm + " input")
                     item = receipt["arms"][arm] = provenance
                     for mode, name in (("fire", "emission"), ("composite", "composite")):
                         stage(arm + "/" + name)
                         previous = len(records(out))
-                        engine.render(scene, 36, (320, 180), mode=mode, final=True, samples=1,
+                        engine.render(scene, frame, (320, 180), mode=mode, final=True, samples=1,
                                       motion_blur=False, seed=0)
                         pixels = engine.aovs()["emission"] if mode == "fire" else engine.linear_comp()
                         item[name] = archive(out / f"{arm}-{name}.npz", pixels)
@@ -111,7 +112,7 @@ def native(source, out, cache, *, arms=("default", "slow"), restore_state=restor
                         count = sum(r["action"] == "batch_run_returned" and r["entry"] == "main" for r in stages)
                         fork.require(mode != "composite" or count >= 1, "Missing original classic dispatch")
                         item[name + "_classic_dispatches"] = count
-                        fork.require(engine.sim_frame == 36, "Unexpected rendered frame")
+                        fork.require(engine.sim_frame == frame, "Unexpected rendered frame")
                         fork.check_equal(fork.summary(fork.state(engine)), reference, arm + " after " + name)
             render.check_compiler(gpu, out, sdk, compiler, warnings)
             receipt.update(status="complete", settings={"size": [320, 180], "seed": 0, "final": True,
