@@ -17,26 +17,42 @@ CAMERA = TASKS/"t156-rendered-surface-edits"
 PLATEAU = TASKS/"t160-burning-plateau"
 LATE = TASKS/"t161-late-burn-duration"
 GATE = TASKS/"t162-postburn-original-camera"
+MODEL = TASKS/"t163-device-fuel-conversion"
+HELD = TASKS/"t164-heldout-burn-duration"
+LATER = TASKS/"t165-heldout-camera"
+INVERSE = TASKS/"t166-first-debit-inversion"
+WINDOW = TASKS/"t167-duration-window"
 TARGET = HERE/"material-review.zip"
-EXPECTED = (3039707, "621dd3bb26afadbfb114ebde4cd38ddf76a8e512bfe9249f013c3db2d00d85f0")
+EXPECTED = (3787752, "45e46bdc115b1ae6490c657a8ef3b11172dd1a8db12012fc195b75bc9de646eb")
 
 GUIDE = """Material edit evidence | Anonymous reviewer edition
 ==================================================
 
-Extract in an empty directory. Use Python 3.12 and NumPy (recorded analysis used 2.3.5), then run:
+Extract in an empty directory. Use Python 3.12 and NumPy (recorded analysis used 2.3.5). Run the following command.
     python -I -B verify.py
 
-The verifier requires no network, graphics device, simulator installation, private cache or scene assets. It checks the distribution manifest, reconstructs earlier prefix/rounding evidence, and recomputes the four analyses below. Scripts use assertions; leave Python optimization disabled. The native trajectory and cost observations were recorded previously. This command replays numerical checkers against the saved observations. It cannot rerun the GPU, remeasure wall time, or establish human acceptance of the edits.
+The verifier requires no network, graphics device, simulator installation, private cache or scene assets. It checks the distribution manifest, reconstructs earlier prefix/rounding evidence, and recomputes the analyses below. Leave Python optimization disabled because the scripts use assertions. The native trajectory and cost observations were recorded previously. This command replays numerical checkers against the saved observations. It cannot rerun the GPU, remeasure wall time, or establish human acceptance of the edits.
 
 1. Matched cost. Eighteen retained-pair requests in two processes produced byte-identical pairs of ordinary native checkpoints. Each path paid the same two host readbacks, lossless encodings, separate writes and full-file hash reads. Median blockwise delivery savings relative to independent replay were 4.62% with two evolving surface atlases and 4.59% with an online-checked single atlas. Neither ordinary sharing path wins the direct comparison under the fixed rule. The archive includes every individual elapsed time, method order, stage cost and output hash; the gigabyte-scale private packets are represented by receipts. The earlier archive includes the independent cold-restart records for the two actual file digests. A changed host timing report is not a new timing measurement.
 
-2. Catch-delay camera. camera/evidence contains four renderer-native linear RGBA16F arrays for the 0.35 s and 0.70 s catch-delay alternatives at frame 36. The fixed camera is 320 by 180 at one sample. The original values are read for emission and composite; display thresholds use the documented fixed exposure and sRGB transform. Camera input hashes bind the render receipts to the retained native states. No new image production or observer study occurs during verification. This is the only measured camera pair in this archive.
+2. Catch-delay camera. camera/evidence contains four renderer-native linear RGBA16F arrays for the 0.35 s and 0.70 s catch-delay alternatives at frame 36. The fixed camera is 320 by 180 at one sample. The original values are read for emission and composite. Display thresholds use the documented fixed exposure and sRGB transform. Camera input hashes bind the render receipts to the retained native states. This camera pair measures a change in ignition delay.
 
 3. Active surface feedback. Changing burn duration from 5 s to 10 s at fixed catch delay leaves both gas futures matched on the observed plateau while active material fuel diverges. The source-on vs zero-object-binding intervention uses the same inputs and reaction uniforms. Both cropped raw reaction outputs, on the coarse and fine grids, are provided. The checker recomputes 404 and 10,908 changed cells. It decodes both native fuel histories and reproduces the 30 directly observed, already lit and materially different input steps. The attempted fuel recurrence leaves the count at unsampled comparison boundaries unqualified. Full gas arrays are represented by native field digests. This experiment has one duration pair and no matched timing comparison.
 
 4. A request made after the trajectory. The event/clock file is extracted from the 10 s source alone. The verifier independently rebuilds its exact bytes, then scores reconstruction of a 5 s surface against actual native four-channel states. The stored CPU transition recovers 27 of 49 available reference boundaries. At frame 36 it differs at 279 fuel words. First discrepant texels, ordinary shortcut failures, work counts and contraction checks are preserved. Files with native readbacks keep their numeric bytes; input-file SHA values in the late report are rebound to the explicitly exported anonymized metadata serialization. The packer checks the original input hashes before this change. The original edition identifier and local paths are removed throughout.
 
 A subsequent fixed-camera comparison of the late physical edit required both native coupling and exact late recovery. Only the first requirement held. The recorded decision and the numerical conditions are checked, the renderer did not start, and no new pair of images is claimed. There is no independent FX brief or artist decision here. The observed catch-delay image difference cannot stand in for that later unavailable shot.
+
+Subsequent independent investigations
+-------------------------------------
+
+5. A revised storage model. The 10 s source alone selects positive-fuel binary16 storage toward zero from the tested alternatives. The amended historical 5 s comparison reproduces all 49 measured boundaries. This later calibration leaves the original nearest-even failure and its camera gate in place.
+
+6. A precommitted 7.5 s duration. Before acquisition, the researchers froze 113 predictions each for stepwise materialization and six shortcuts. The native launcher recorded the forecast digest before creating the device. During publication the builder checks the original forecast, original code/input hashes, and version-history ordering. held/commitment.json records the original digest and the digest of the exported version. Exported directory names and input metadata hashes differ for anonymity. The numerical prediction rows and their canonical digest are preserved. Offline checks recompute all alternatives against the 113 sealed rows and the subsequently recorded native target. The native process and registration times are historical observations. Content equality alone cannot prove a calendar date. Verify the independent native frame-36 endpoint and the frame-37 continuation fields separately.
+
+7. An ordinary endpoint inverse. Under the calibrated conversion, dry burning applies an uninterrupted suffix of strictly decreasing, order-preserving fuel updates. For each of five measured step sizes enumerate the same 1,936 input words and check contraction independence and strict inequalities. Reverse lookup determines when a texel first lost fuel. An inference API receives only the initial surface, final surface and accepted deltas in time. Its 410 inferred first-debit events match the sparse list. This saves recording 3,280 event bytes only if initial fuel is retained or reproducible. Stable eligible-site initial words use 38,652 bytes, dense fuel uses 130,032 bytes. Both paths use 448 clock bytes. Inversion adds a 19,418-byte table and 17,253 grouped backward lookups, followed by 17,253 forward updates per target. Both endpoint hashes reproduce independently measured materials. Wall-time superiority is unresolved.
+
+8. A physical interval. Search ordered positive binary32 rate words using the same source clocks and worst-case debit, with a downward margin at every affected step. The per-site test uses initial fuel and the first-debit time. The checker tests adjacent admitted and rejected words and cross-checks the limit with active suffix durations. It finds last admitted rates of 0.3270121/s uniformly and 0.6317508/s by site. The latter corresponds to about 1.583 s. This sufficient nondepletion interval certifies common gas feedback. A backend-specific exact material conversion for every rate in the interval remains untested.
 """
 
 
@@ -78,7 +94,7 @@ def build_files():
             row = read_json(src)
             if "pin" in row:
                 pins.add(row.pop("pin"))
-            if group=="camera" and name=="EXIT.json":
+            if group in ("camera","later") and name=="EXIT.json":
                 for key in ("start_utc","end_utc"):
                     row.pop(key)
             members[dest]=canonical(row)
@@ -151,7 +167,106 @@ def json_hash(row):
         need(stop.pop(key) in (sha(raw),sha(lf),sha(lf.replace(b"\n",b"\r\n"))),"Upstream stop receipt is stale")
         stop[short]=sha(members[published+"/evidence/SCORE.json"])
     members["later-camera-gate.json"]=canonical(stop)
+    add_followups(members,data,pins)
+    need(len(pins)==1,"The source edition differs among subsequent observations")
     return members,pins.pop()
+
+
+def safe_id(path):
+    raw=path.read_bytes()
+    if path.suffix in (".json",".jsonl",".py"):
+        raw=raw.replace(b"\r\n",b"\n")
+    return sha(raw)
+
+
+def source_order(path):
+    """Check the sealed file and its ancestry without disclosing author or repository identifiers."""
+    root=HERE.parents[3]
+    def git(*args):
+        return subprocess.check_output(["git",*args],cwd=root)
+    relative=path.relative_to(root).as_posix()
+    native=(HELD/"evidence/heldout.json").relative_to(root).as_posix()
+    def creation(name):
+        log=git("log","--diff-filter=A","--format=%H","--",name).decode().splitlines()
+        need(len(log)==1,"Expected a unique versioned registration and native receipt")
+        return log[0]
+    seal,receipt=creation(relative),creation(native)
+    need(seal!=receipt,"Reference and forecast first appeared together")
+    git("merge-base","--is-ancestor",seal,receipt)
+    frozen=git("show",seal+":"+relative)
+    need(sha(frozen.replace(b"\r\n",b"\n"))==safe_id(path),"Sealed file changed")
+    return True
+
+
+def add_followups(members,data,pins):
+    inputs=read_json(LATE/"evidence/SCORE.json")["input_sha256"]
+    masked=json.loads(members["late/evidence/SCORE.json"])["input_sha256"]
+    for name in ("SOURCE_FIT.json","SCORE.json"):
+        row=read_json(MODEL/"evidence"/name)
+        if "source_pin" in row:
+            pins.add(row.pop("source_pin"))
+        for block in ("source_sha256","reference_sha256","sources"):
+            if block in row:
+                for key,value in row[block].items():
+                    need(value==inputs[key],"Observed calibration input differs")
+                    row[block][key]=masked[key]
+        members["model/evidence/"+name]=canonical(row)
+    data("model",MODEL,"EXIT.json")
+    members["model/recover.py"]=checker_file(MODEL/"recover.py",[
+        ('"t161-late-burn-duration"','"late"'),("T161","ORIGINAL"),
+        ('source_pin=meta["pin"], ',''),('fast_meta["pin"] == meta["pin"] and ',''),
+        ('    print(report["status"], selected, src, target)','')])
+    for name in ("heldout.json","heldout-exit.json","heldout-scene.json","heldout.jsonl","heldout-atlas.zlib",
+                 "heldout-36.json","heldout-37.json","SCORE.json"):
+        data("held",HELD,name)
+    groups=[(PLATEAU.name,"plateau"),(LATE.name,"late"),(MODEL.name,"model")]
+    members["held/predict.py"]=checker_file(HELD/"predict.py",groups)
+    members["held/score.py"]=checker_file(HELD/"score.py",[
+        (PLATEAU.name,"plateau"),('t154-native-surface-fork/evidence/generate.json','earlier/restart/generate.json'),
+        ('("pin","adapter","features"', '("adapter","features"'),
+        ('meta["prediction_sha256"]==file_id(path)', 'meta["prediction_sha256"]==read(HERE/"commitment.json")["original_sha256"]')])
+    sealed=HELD/"forecast/PREDICTIONS.json"
+    before_native=source_order(sealed)
+    digest=safe_id(sealed)
+    need(digest==read_json(HELD/"evidence/heldout.json")["prediction_sha256"],"Launcher did not bind the prior seal")
+    forecast=read_json(sealed)
+    bindings={}
+    mapping=dict([*groups,(HELD.name,"held")])
+    for key,old in forecast["inputs"].items():
+        need(safe_id(TASKS/key)==old,"Registered original prediction input changed: "+key)
+        group,tail=key.split("/",1)
+        new=mapping[group]+"/"+tail
+        bindings[new]=sha(members[new])
+    forecast["inputs"]=bindings
+    exported=canonical(forecast)
+    members["held/forecast/PREDICTIONS.json"]=exported
+    members["held/forecast/predicted-frame36.npz"]=(HELD/"forecast/predicted-frame36.npz").read_bytes()
+    members["held/commitment.json"]=canonical(dict(original_sha256=digest,exported_sha256=sha(exported),
+              numerical_rows_sha256=sha(canonical(forecast["predictions"])),prior_registration_verified=before_native))
+    for name in ("endpoints.npz","inferred-events.bin","EXIT.json","RESULT.json"):
+        data("inverse",INVERSE,name)
+    members["inverse/evidence/PREDICTION.json"]=textfile(INVERSE/"evidence/PREDICTION.json")
+    inverse=checker_file(INVERSE/"invert.py",[(PLATEAU.name,"plateau"),(MODEL.name,"model"),(HELD.name,"held")])
+    members["inverse/invert.py"]=inverse.split(b"def heldout_binding(")[0]
+    members["interval/rates.py"]=checker_file(WINDOW/"rates.py",[(LATE.name,"late")])
+    members["interval/SCORE.json"]=canonical(read_json(WINDOW/"SCORE.json"))
+    add_later_camera(members,data)
+
+
+def add_later_camera(members,data):
+    members["README.txt"]+=b"""
+9. Later 7.5 s camera comparison. This separate native render compares the 10 s and held-out 7.5 s states using the same released camera. Its four linear-array hashes and draw counts are checked against the admissible assembled input and sealed forecast. Emission is byte-identical. Only four composite pixels change by one displayed code at the fixed exposure. The original 5 s late-recovery shot remains unlaunched. Full-size pixel counts and code differences measure only this image, with no human judgment or new rendering speed claim.
+"""
+    for name in ["RESULT.json","EXIT.json","SCORE.json","STAGE.ndjson"]+[f"{a}-{v}.npz" for a in ("ten","heldout")
+                                                                        for v in ("composite","emission")]:
+        data("later",LATER,name)
+    read=subset_source(GATE/"measure.py",["read"])
+    code=subset_source(LATER/"measure_heldout.py",["compare"])
+    a,b=code.split("    sheet = Image.new",1)
+    code=a+"    measurements = {}"+b.split("    measurements = {}",1)[1]
+    code=code.split("        for col,",1)[0]+"    return measurements\n"
+    header='import hashlib\nimport json\nimport numpy as np\nfrom score_images import display, WEIGHTS\n\n'
+    members["later/compare.py"]=(header+read+"\n\n"+code).encode()
 
 
 def emit(path,members):
@@ -233,6 +348,39 @@ def damaged(directory,case):
         f.write_bytes(canonical(status))
         files=[f]
         expected="Gated camera status differs"
+    elif case=="rebound_forecast":
+        forecast=directory/"held/forecast/PREDICTIONS.json"
+        row=read_json(forecast)
+        row["predictions"][15]["methods"]["event_replay"]["atlas"]="0"*64
+        forecast.write_bytes(canonical(row))
+        commitment=directory/"held/commitment.json"
+        seal=read_json(commitment)
+        seal["exported_sha256"]=sha(forecast.read_bytes())
+        seal["numerical_rows_sha256"]=sha(canonical(row["predictions"]))
+        commitment.write_bytes(canonical(seal))
+        files=[forecast,commitment]
+        expected="Frozen prediction changed"
+    elif case=="inferred_events":
+        f=directory/"inverse/evidence/inferred-events.bin"
+        payload=bytearray(f.read_bytes())
+        payload[4]^=1
+        f.write_bytes(payload)
+        files=[f]
+        expected="Inferred first-debit events differ"
+    elif case=="rate_limit":
+        f=directory/"interval/SCORE.json"
+        bounds=read_json(f)
+        bounds["per_site"]["last_admitted"]=bounds["per_site"]["first_rejected"]
+        f.write_bytes(canonical(bounds))
+        files=[f]
+        expected="Adjacent rate endpoints differ"
+    elif case=="later_appearance":
+        f=directory/"later/evidence/SCORE.json"
+        row=read_json(f)
+        row["composite"]["displayed_pixels"]["16"]=20
+        f.write_bytes(canonical(row))
+        files=[f]
+        expected="Later camera pixels differ"
     else:
         raise ValueError(case)
     for f in files:
@@ -250,7 +398,8 @@ def audit(publish):
         if not publish:
             need(TARGET.read_bytes()==candidate.read_bytes(),"Published archive differs from clean build")
         need((receipt["bytes"],receipt["sha256"])==EXPECTED,"Archive differs from fixed release")
-        cases=("without_rehash","timing","pixels","coupling","late_events","unearned_render")
+        cases=("without_rehash","timing","pixels","coupling","late_events","unearned_render",
+               "rebound_forecast","inferred_events","rate_limit","later_appearance")
         with zipfile.ZipFile(candidate) as archive:
             need(archive.testzip() is None,"Container CRC check failed")
             for case in ("clean-1","clean-2",*cases):

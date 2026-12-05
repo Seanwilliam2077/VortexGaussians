@@ -25,6 +25,80 @@ def module(name, path):
     return obj
 
 
+def sha(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+def followups(base):
+    import numpy as np
+    for component in ("model","inverse"):
+        host=load(ROOT/component/"evidence"/"EXIT.json")
+        require(host["exit"]==0 and host["elapsed_s"]<=host["limit_s"], "Incomplete CPU result")
+    model=module("model_check","model/recover.py").run(ROOT/"model/evidence",False)
+    held=ROOT/"held"
+    pred=held/"forecast/PREDICTIONS.json"
+    seal=load(held/"commitment.json")
+    rows=json.dumps(load(pred)["predictions"],sort_keys=True,separators=(",",":"),allow_nan=False)
+    require(seal["prior_registration_verified"] and sha(pred.read_bytes())==seal["exported_sha256"]
+            and sha((rows+"\n").encode())==seal["numerical_rows_sha256"], "Sealed predictions differ")
+    sys.path.insert(0,str(held))
+    native=module("reference_check","held/score.py").score(held/"evidence")
+    require(native==load(held/"evidence/SCORE.json") and native["prediction_sha256"]==seal["original_sha256"],
+            "Independent 7.5 s comparison differs")
+
+    inversion=module("inverse_check","inverse/invert.py")
+    inv=ROOT/"inverse/evidence"
+    exported,_=inversion.export_endpoints()
+    with np.load(inv/"endpoints.npz",allow_pickle=False) as f:
+        args=tuple(f[k] for k in ("initial","terminal","dt"))
+        for a,b in zip(args,exported,strict=True):
+            require(a.shape==b.shape and a.dtype==b.dtype and a.tobytes()==b.tobytes(),"Endpoint-only input differs")
+        candidate,events=inversion.predict(*args)
+    expected=load(inv/"PREDICTION.json")
+    export=expected.pop("source_export")
+    require(candidate==expected and sha(args[0].tobytes())==export["initial_sha256"]
+            and sha(args[1].tobytes())==export["endpoint_sha256"],"Endpoint-only inference differs")
+    result=load(inv/"RESULT.json")
+    require(result["sealed_prediction_sha256"]==sha((inv/"PREDICTION.json").read_bytes()),"Inverse receipt differs")
+    inferred=events.tobytes()
+    require(inferred==(inv/"inferred-events.bin").read_bytes()==(ROOT/"late/evidence/first-debit.bin").read_bytes()
+            and sha(inferred)==result["source_event_sha256"] and result["different_event_rows"]==0,
+            "Inferred first-debit events differ")
+    actual=load(held/"evidence/heldout-36.json")
+    guessed=candidate["predictions"]
+    require(guessed["5.0"]["atlas_sha256"]==model["last_request"]["oracle_sha256"]==result["five_native_sha256"]
+            and guessed["7.5"]["atlas_sha256"]==actual["state"]["burn_obj"]["sha256"]
+            ==result["seven_half_native"]["native_sha256"]==result["seven_half_forecast_sha256"]
+            and all(not v["ambiguous_group_debits"] for v in guessed.values()),"Inverse targets differ")
+    bounds=module("interval_check","interval/rates.py").score()
+    require(bounds==load(ROOT/"interval/SCORE.json"),"Adjacent rate endpoints differ")
+    more=dict(calibrated_five_exact_boundaries=model["target"]["rtz"]["exact_boundaries"],
+              independent_seven_half_exact_boundaries=native["methods"]["event_replay"]["exact"],
+              inverse_events=len(events),backward_probes=candidate["work"]["grouped_inverse_lookups"],
+              sufficient_uniform_rate=bounds["uniform"]["last_admitted"]["uploaded_rate"],
+              sufficient_site_rate=bounds["per_site"]["last_admitted"]["uploaded_rate"])
+    care=ROOT/"later/evidence"
+    if care.is_dir():
+        sys.path.insert(0,str(ROOT/"camera"))
+        probe=module("held_camera","later/compare.py").compare(care)
+        require(probe==load(care/"SCORE.json"),"Later camera pixels differ")
+        obs=load(care/"RESULT.json")
+        traces=[json.loads(line) for line in (care/"STAGE.ndjson").read_bytes().splitlines()]
+        require(obs["adapter"]==base["adapter"] and obs["frame"]==36 and
+                sum(x["action"]=="batch_run_returned" and x["entry"]=="main" for x in traces)==
+                sum(a["composite_classic_dispatches"] for a in obs["arms"].values()),"Later draw count differs")
+        for arm,duration,state in (("ten",10.,load(ROOT/"plateau/evidence/extended-36.json")),("heldout",7.5,actual)):
+            source=obs["arms"][arm]
+            encoded=json.dumps(state,sort_keys=True,separators=(",",":"),allow_nan=False).encode()
+            require(source["full_state_sha256"]==sha(encoded) and source["boundary"]==112 and
+                    source["duration"]==duration and source["atlas_sha256"]==state["state"]["burn_obj"]["sha256"]
+                    and source["common_packet_sha256"]==base["packets"]["default"]["sha256"]
+                    and source["forecast_sha256"]==seal["original_sha256"],"Later camera provenance differs")
+        more.update(seven_half_emission_identical=probe["emission"]["raw_rgba_equal"],
+                    seven_half_edited_composite_code_counts=probe["composite"]["displayed_pixels"])
+    return more
+
+
 def verify():
     if not __debug__:
         raise ValueError("Use Python without -O; the exported numerical tests use assertions")
@@ -81,7 +155,8 @@ def verify():
         exact_late_boundaries=recovery["summary"]["step_replay"]["exact_boundaries"],
         compared_late_boundaries=len(recovery["comparable_boundaries"]),
         final_late_mismatching_words=recovery["boundaries"][-1]["comparisons"]["step_replay"]["different_words"],
-        later_camera_draws=gate["native_draws"])
+        original_five_second_late_camera_draws=gate["native_draws"])
+    summary.update(followups(base))
     print(json.dumps(summary,indent=2))
 
 
