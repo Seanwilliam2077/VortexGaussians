@@ -1,0 +1,434 @@
+{
+  "status": "pass",
+  "workers": 6,
+  "outputs": 216,
+  "table_payloads": {
+    "B": {
+      "source_table_bytes": 19360,
+      "route_table_bytes": 437762,
+      "build_index_bytes": 77440,
+      "events_bytes": 3280,
+      "groups": 402
+    },
+    "F": {
+      "source_table_bytes": 19360,
+      "route_table_bytes": 437762,
+      "build_index_bytes": 77440,
+      "events_bytes": 3280,
+      "groups": 402
+    },
+    "I": {
+      "source_table_bytes": 19360,
+      "route_table_bytes": 19418,
+      "build_index_bytes": 0,
+      "events_bytes": 3280,
+      "groups": 402
+    }
+  },
+  "unit": "ms",
+  "checks": {
+    "numeric_replays": 6,
+    "impossible_endpoints_rejected": 3,
+    "forged_receipts_rejected": 3
+  },
+  "process_first": [
+    {
+      "route": "B",
+      "first": 4.8836,
+      "admission_and_request": 1336.3918
+    },
+    {
+      "route": "B",
+      "first": 4.8772,
+      "admission_and_request": 1356.1103
+    },
+    {
+      "route": "F",
+      "first": 4.8262,
+      "admission_and_request": 1297.6892
+    },
+    {
+      "route": "F",
+      "first": 4.819,
+      "admission_and_request": 1322.783
+    },
+    {
+      "route": "I",
+      "first": 4.9316,
+      "admission_and_request": 1306.5248
+    },
+    {
+      "route": "I",
+      "first": 4.8567,
+      "admission_and_request": 1303.925
+    }
+  ],
+  "setup": {
+    "import_and_pin": {
+      "median": 315.7423,
+      "min": 303.0052,
+      "max": 355.09
+    },
+    "load": {
+      "median": 493.05665,
+      "min": 485.7034,
+      "max": 497.5095
+    },
+    "validation": {
+      "median": 498.46875,
+      "min": 496.9759,
+      "max": 505.4201
+    },
+    "total": {
+      "median": 1309.7786,
+      "min": 1292.863,
+      "max": 1351.2331
+    },
+    "final_source_rehash": {
+      "median": 479.6777,
+      "min": 475.425,
+      "max": 494.3211
+    },
+    "pair_validation": {
+      "median": 1.43485,
+      "min": 1.3173,
+      "max": 1.7538
+    },
+    "entire_worker": {
+      "median": 2121.34885,
+      "min": 2095.0998,
+      "max": 2402.0586
+    }
+  },
+  "first": {
+    "routes": {
+      "B": {
+        "infer": {
+          "median": 1.8549,
+          "min": 1.7774,
+          "max": 2.6874
+        },
+        "material": {
+          "median": 1.9726,
+          "min": 1.9107,
+          "max": 2.1315
+        },
+        "metadata": {
+          "median": 0.3442,
+          "min": 0.3168,
+          "max": 0.4988
+        },
+        "total": {
+          "median": 4.16775,
+          "min": 4.019,
+          "max": 5.1973
+        },
+        "qualify": {
+          "median": 1.29175,
+          "min": 1.2502,
+          "max": 2.0827
+        },
+        "table": {
+          "median": 0.3832,
+          "min": 0.3529,
+          "max": 0.4645
+        },
+        "query": {
+          "median": 0.07335,
+          "min": 0.0662,
+          "max": 0.0968
+        },
+        "pack": {
+          "median": 0.09405,
+          "min": 0.0893,
+          "max": 0.1063
+        },
+        "worker_medians": [
+          4.0531,
+          4.16775,
+          4.2401,
+          4.1615,
+          4.20285,
+          4.12495
+        ]
+      },
+      "F": {
+        "infer": {
+          "median": 1.8824,
+          "min": 1.8045,
+          "max": 2.1785
+        },
+        "material": {
+          "median": 1.94865,
+          "min": 1.8825,
+          "max": 2.1378
+        },
+        "metadata": {
+          "median": 0.33935,
+          "min": 0.3199,
+          "max": 0.5099
+        },
+        "total": {
+          "median": 4.17905,
+          "min": 4.0186,
+          "max": 4.8262
+        },
+        "qualify": {
+          "median": 1.29385,
+          "min": 1.2453,
+          "max": 1.5856
+        },
+        "table": {
+          "median": 0.3854,
+          "min": 0.3571,
+          "max": 0.4062
+        },
+        "query": {
+          "median": 0.10005,
+          "min": 0.0889,
+          "max": 0.1269
+        },
+        "pack": {
+          "median": 0.09465,
+          "min": 0.0883,
+          "max": 0.105
+        },
+        "worker_medians": [
+          4.07535,
+          4.15735,
+          4.28645,
+          4.1927,
+          4.14425,
+          4.17105
+        ]
+      },
+      "I": {
+        "infer": {
+          "median": 1.99625,
+          "min": 1.9232,
+          "max": 2.6714
+        },
+        "material": {
+          "median": 1.98985,
+          "min": 1.9119,
+          "max": 2.527
+        },
+        "metadata": {
+          "median": 0.34935,
+          "min": 0.3205,
+          "max": 0.6678
+        },
+        "total": {
+          "median": 4.3578,
+          "min": 4.1917,
+          "max": 5.1938
+        },
+        "qualify": {
+          "median": 1.29685,
+          "min": 1.2596,
+          "max": 1.9712
+        },
+        "table": {
+          "median": 0.0405,
+          "min": 0.0384,
+          "max": 0.0547
+        },
+        "query": {
+          "median": 0.55665,
+          "min": 0.5248,
+          "max": 0.6393
+        },
+        "pack": {
+          "median": 0.09455,
+          "min": 0.0891,
+          "max": 0.1078
+        },
+        "worker_medians": [
+          4.20375,
+          4.38305,
+          4.4443,
+          4.34945,
+          4.314,
+          4.3939
+        ]
+      }
+    },
+    "inverse_savings": {
+      "B": {
+        "wins": 0,
+        "signed_saving_ms": [
+          -0.15065000000000062,
+          -0.21530000000000005,
+          -0.20420000000000016,
+          -0.18794999999999984,
+          -0.1111500000000003,
+          -0.26895000000000024
+        ],
+        "median_ms": -0.196075,
+        "median_pct": -4.666162244574702
+      },
+      "F": {
+        "wins": 0,
+        "signed_saving_ms": [
+          -0.12840000000000007,
+          -0.2256999999999998,
+          -0.15784999999999982,
+          -0.15674999999999972,
+          -0.16974999999999962,
+          -0.22285000000000021
+        ],
+        "median_ms": -0.16379999999999972,
+        "median_pct": -3.9173388242679277
+      },
+      "BF": {
+        "wins": 0,
+        "signed_saving_ms": [
+          -0.15065000000000062,
+          -0.2256999999999998,
+          -0.20420000000000016,
+          -0.18794999999999984,
+          -0.16974999999999962,
+          -0.26895000000000024
+        ],
+        "median_ms": -0.196075,
+        "median_pct": -4.666162244574702
+      }
+    }
+  },
+  "cached": {
+    "routes": {
+      "B": {
+        "infer": {
+          "median": 0.0002,
+          "min": 0.0001,
+          "max": 0.0003
+        },
+        "material": {
+          "median": 1.983,
+          "min": 1.9273,
+          "max": 2.0594
+        },
+        "metadata": {
+          "median": 0.3162,
+          "min": 0.2923,
+          "max": 0.5887
+        },
+        "total": {
+          "median": 2.30275,
+          "min": 2.2197,
+          "max": 2.5321
+        },
+        "worker_medians": [
+          2.22865,
+          2.26195,
+          2.31205,
+          2.30745,
+          2.31285,
+          2.30075
+        ]
+      },
+      "F": {
+        "infer": {
+          "median": 0.0002,
+          "min": 0.0001,
+          "max": 0.0003
+        },
+        "material": {
+          "median": 1.98255,
+          "min": 1.9226,
+          "max": 2.0629
+        },
+        "metadata": {
+          "median": 0.3102,
+          "min": 0.2943,
+          "max": 0.4187
+        },
+        "total": {
+          "median": 2.29265,
+          "min": 2.2179,
+          "max": 2.4601
+        },
+        "worker_medians": [
+          2.2363,
+          2.27475,
+          2.319,
+          2.2911,
+          2.29115,
+          2.29325
+        ]
+      },
+      "I": {
+        "infer": {
+          "median": 0.0002,
+          "min": 0.0001,
+          "max": 0.0003
+        },
+        "material": {
+          "median": 1.9883,
+          "min": 1.9223,
+          "max": 2.1964
+        },
+        "metadata": {
+          "median": 0.3104,
+          "min": 0.2917,
+          "max": 0.3953
+        },
+        "total": {
+          "median": 2.2969,
+          "min": 2.2226,
+          "max": 2.5361
+        },
+        "worker_medians": [
+          2.23325,
+          2.30305,
+          2.3364,
+          2.30955,
+          2.2969,
+          2.2942
+        ]
+      }
+    },
+    "inverse_savings": {
+      "B": {
+        "wins": 2,
+        "signed_saving_ms": [
+          -0.0045999999999999375,
+          -0.04109999999999969,
+          -0.02434999999999965,
+          -0.002100000000000435,
+          0.01595000000000013,
+          0.006549999999999834
+        ],
+        "median_ms": -0.003350000000000186,
+        "median_pct": -0.1487062676927668
+      },
+      "F": {
+        "wins": 1,
+        "signed_saving_ms": [
+          0.003049999999999997,
+          -0.02829999999999977,
+          -0.01739999999999986,
+          -0.018450000000000077,
+          -0.005749999999999922,
+          -0.0009500000000000064
+        ],
+        "median_ms": -0.011574999999999891,
+        "median_pct": -0.5006445437629231
+      },
+      "BF": {
+        "wins": 0,
+        "signed_saving_ms": [
+          -0.0045999999999999375,
+          -0.04109999999999969,
+          -0.02434999999999965,
+          -0.018450000000000077,
+          -0.005749999999999922,
+          -0.0009500000000000064
+        ],
+        "median_ms": -0.0121,
+        "median_pct": -0.5281278538074259
+      }
+    }
+  },
+  "consistent_inverse_advantage": false
+}
