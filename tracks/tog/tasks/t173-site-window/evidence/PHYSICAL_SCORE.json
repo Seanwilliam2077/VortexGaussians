@@ -1,0 +1,45 @@
+{
+  "status": "pass",
+  "physical_matches": 133,
+  "verified_atlases": 399,
+  "verified_composites": 81,
+  "forged_records_rejected": 3,
+  "ordinary_vs_forward_first_differing_frame": {
+    "burn_obj": 36,
+    "vel": 40,
+    "p": 40,
+    "scal": 40,
+    "scal_fine": 40,
+    "thermal": 41,
+    "steps": 61
+  },
+  "arms": {
+    "ordinary": {
+      "subthreshold_lit_first": 40,
+      "exhausted_first": 45,
+      "shot_sha256": "4486dba7440ac85d831b2539aca84ad7ca1969c077b965089af87c777cba3463",
+      "steps": 768,
+      "uploads": 768,
+      "exhausted_final": 7192,
+      "terminal": "8725b2ca8d5fc35918bfdabc579dc2cc7198b4e57449b2c5e15827e7ed901feb"
+    },
+    "rebuilt": {
+      "subthreshold_lit_first": 40,
+      "exhausted_first": 45,
+      "shot_sha256": "737a5416f4ee77b041d17b14ba042795752e546429d87bda257f013ac875528a",
+      "steps": 768,
+      "uploads": 656,
+      "exhausted_final": 7192,
+      "terminal": "8725b2ca8d5fc35918bfdabc579dc2cc7198b4e57449b2c5e15827e7ed901feb"
+    },
+    "forward": {
+      "subthreshold_lit_first": 61,
+      "exhausted_first": 67,
+      "shot_sha256": "147cb823bb55cb25fd270c778378408960c1da16efd24e85b181d627b817d0d6",
+      "steps": 780,
+      "uploads": 668,
+      "exhausted_final": 7411,
+      "terminal": "f539085e193ba6dd5bf664a52d573bfc021de7c1dab78c382028043b595c99f9"
+    }
+  }
+}
